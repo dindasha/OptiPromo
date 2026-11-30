@@ -3,419 +3,172 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OptiPromo | Sistem Pendukung Keputusan Diskon Skincare & Beauty</title>
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>Hitung diskon produk skincare | OptiPromo</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="flex flex-col min-h-screen">
+<body>
 
-  <header class="bg-white/85 backdrop-blur-md border-b border-[#EFE6E4] sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      
-      <a href="index.html" class="flex items-center gap-3">
-        <span class="w-8 h-8 rounded-full bg-[#C44D68] text-white flex items-center justify-center font-bold text-xs tracking-wider">
-          OP
-        </span>
-        <div>
-          <span class="font-editorial text-xl font-bold tracking-tight text-[#2A2426]">OptiPromo</span>
-          <span class="hidden sm:inline-block ml-2 text-[11px] text-[#A39699] font-medium tracking-wide">
-            Skincare Pricing Decision System
-          </span>
-        </div>
+  <header class="kepala">
+    <div class="wadah">
+      <a href="index.html" class="merek">
+        <span class="merek-bulat" aria-hidden="true">OP</span>
+        <span class="merek-nama">OptiPromo</span>
+        <span class="merek-ket">Diskon skincare</span>
       </a>
-
-      <nav class="flex items-center gap-1 sm:gap-2">
-        <a href="index.html" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#2A2426] text-white transition">
-          Kalkulator
-        </a>
-        <a href="hasil.html" class="px-4 py-2 rounded-full text-xs font-medium text-[#7A6F72] hover:text-[#2A2426] hover:bg-[#F6EFF0] transition">
-          Hasil & Analisis
-        </a>
-        <a href="aturan.html" class="px-4 py-2 rounded-full text-xs font-medium text-[#7A6F72] hover:text-[#2A2426] hover:bg-[#F6EFF0] transition">
-          9 Aturan
-        </a>
-        <a href="about.html" class="px-4 py-2 rounded-full text-xs font-medium text-[#7A6F72] hover:text-[#2A2426] hover:bg-[#F6EFF0] transition">
-          Tentang Tim
-        </a>
+      <nav class="menu" aria-label="Menu utama">
+        <a href="index.html" aria-current="page">Hitung diskon</a>
+        <a href="hasil.html">Cara menghitung</a>
+        <a href="aturan.html">Aturan</a>
+        <a href="about.html">Tentang kami</a>
       </nav>
-
     </div>
   </header>
 
-  <main class="flex-grow max-w-6xl w-full mx-auto px-6 py-8 space-y-10">
-    
-    <div class="beauty-card p-6 sm:p-10 bg-gradient-to-br from-white via-[#FCFAF9] to-[#F8F2F3] border-[#E8DCDA] overflow-hidden">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+  <main class="wadah">
 
-        <div class="lg:col-span-7 space-y-4">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium bg-[#F6EFF0] text-[#C44D68] border border-[#EEDCDA]">
-            <span>Beauty & Skincare Dynamic Pricing</span>
-            <span>&bull;</span>
-            <span class="font-mono">Fuzzy Sugeno</span>
-          </div>
-
-          <h1 class="font-editorial text-3xl sm:text-5xl text-[#2A2426] font-normal leading-[1.15] tracking-tight">
-            Keputusan Diskon Presisi untuk Produk Skincare Anda
-          </h1>
-
-          <p class="text-xs sm:text-sm text-[#7A6F72] leading-relaxed max-w-xl">
-            Optimalkan perputaran stok serum, moisturizer, toner, dan produk kecantikan sebelum batas penyimpanan tanpa memangkas margin keuntungan varian yang sedang laris.
-          </p>
-
-          <div class="pt-2 flex flex-wrap items-center gap-2">
-            <span class="text-xs text-[#A39699] font-medium mr-1">Contoh Kasus:</span>
-            <button type="button" onclick="loadPreset(65, 18, 'Glow Hydrating Serum')" class="preset-pill">
-              Serum (Stok 65, Jual 18)
-            </button>
-            <button type="button" onclick="loadPreset(25, 32, 'Barrier Repair Cream')" class="preset-pill">
-              Cream (Stok 25, Jual 32)
-            </button>
-            <button type="button" onclick="loadPreset(90, 5, 'Acne Calming Toner')" class="preset-pill">
-              Deadstock (Stok 90, Jual 5)
-            </button>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
-          
-          <div class="space-y-3">
-            <div class="beauty-card overflow-hidden p-2 bg-white border-[#EFE6E4] shadow-sm group">
-              <div class="relative overflow-hidden rounded-[20px] aspect-[4/5] bg-[#F4EFEB]">
-                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80" 
-                     alt="Skincare Serum Bottle" 
-                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                <div class="absolute bottom-2 left-2 right-2 px-2.5 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-[10px] font-medium text-[#2A2426] flex items-center justify-between">
-                  <span>Hydra Serum</span>
-                  <span class="text-[#C44D68] font-bold">Laris</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="bg-white p-3.5 rounded-[22px] border border-[#EFE6E4] text-center">
-              <span class="text-[10px] uppercase tracking-wider text-[#A39699] font-medium block">Efisiensi Stok</span>
-              <span class="font-editorial text-lg text-[#2A2426] font-semibold">Bebas Deadstock</span>
-            </div>
-          </div>
-
-          <div class="space-y-3 pt-6">
-            <div class="bg-[#F6EFF0] p-3.5 rounded-[22px] border border-[#EEDCDA] text-center">
-              <span class="text-[10px] uppercase tracking-wider text-[#C44D68] font-semibold block">Metode Sugeno</span>
-              <span class="font-editorial text-lg text-[#2A2426] font-semibold">Weighted Avg</span>
-            </div>
-
-            <div class="beauty-card overflow-hidden p-2 bg-white border-[#EFE6E4] shadow-sm group">
-              <div class="relative overflow-hidden rounded-[20px] aspect-[4/5] bg-[#F4EFEB]">
-                <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80" 
-                     alt="Skincare Texture Cream" 
-                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                <div class="absolute bottom-2 left-2 right-2 px-2.5 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-[10px] font-medium text-[#2A2426] flex items-center justify-between">
-                  <span>Barrier Cream</span>
-                  <span class="text-[#2A2426] font-bold">Stok Aman</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
+    <div class="pembuka">
+      <h1>Berapa diskon yang pas untuk produk Anda?</h1>
+      <p>Isi sisa stok dan jumlah yang terjual. Saran diskonnya langsung muncul.</p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      
-      <div class="lg:col-span-5 space-y-6">
-        
-        <div class="beauty-card p-7 space-y-6">
-          <div class="border-b border-[#EFE6E4] pb-4">
-            <h2 class="font-editorial text-xl text-[#2A2426] font-medium">Input Data Skincare</h2>
-            <p class="text-xs text-[#A39699] mt-0.5">Ketik langsung angka parameter produk yang ingin dihitung</p>
-          </div>
-
-          <form id="fuzzyForm" onsubmit="event.preventDefault(); submitToResult();" class="space-y-5">
-            
-            <div class="space-y-1.5">
-              <label for="inputNamaProduk" class="text-xs font-semibold text-[#2A2426] uppercase tracking-wider flex items-center justify-between">
-                <span>Nama Produk / Varian Skincare</span>
-                <span class="text-[10px] text-[#A39699] font-normal font-sans">Opsional</span>
-              </label>
-              <input type="text" id="inputNamaProduk" value="Glow Hydrating Serum 30ml" 
-                class="beauty-input w-full text-xs" placeholder="Contoh: Centella Calming Gel">
-            </div>
-
-            <div class="space-y-2 pt-2 border-t border-[#F4EFEB]">
-              <div class="flex items-center justify-between">
-                <label for="inputStok" class="text-xs font-semibold text-[#2A2426] uppercase tracking-wider">
-                  Sisa Stok di Gudang
-                </label>
-                <span class="text-[11px] text-[#A39699]">Semesta: 0 - 100 Unit</span>
-              </div>
-
-              <div class="relative">
-                <input type="number" id="inputStok" min="0" max="100" value="65" step="1"
-                  oninput="handleStokChange(this.value)"
-                  class="beauty-input w-full text-base font-mono pr-16 font-semibold" placeholder="0">
-                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-[#A39699] pointer-events-none">
-                  Unit
-                </span>
-              </div>
-
-              <div class="flex items-center justify-between text-[11px] pt-1">
-                <span class="text-[#A39699]">Kategori: Sedikit &bull; Sedang &bull; Banyak</span>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="adjustInput('inputStok', -5)" class="px-2 py-0.5 rounded-lg bg-[#FAF7F5] border border-[#EFE6E4] hover:bg-[#F6EFF0] text-[#7A6F72] font-mono text-xs">-5</button>
-                  <button type="button" onclick="adjustInput('inputStok', 5)" class="px-2 py-0.5 rounded-lg bg-[#FAF7F5] border border-[#EFE6E4] hover:bg-[#F6EFF0] text-[#7A6F72] font-mono text-xs">+5</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="space-y-2 pt-2 border-t border-[#F4EFEB]">
-              <div class="flex items-center justify-between">
-                <label for="inputPenjualan" class="text-xs font-semibold text-[#2A2426] uppercase tracking-wider">
-                  Laju Penjualan per Bulan
-                </label>
-                <span class="text-[11px] text-[#A39699]">Semesta: 0 - 50 Unit</span>
-              </div>
-
-              <div class="relative">
-                <input type="number" id="inputPenjualan" min="0" max="50" value="18" step="1"
-                  oninput="handlePenjualanChange(this.value)"
-                  class="beauty-input w-full text-base font-mono pr-20 font-semibold" placeholder="0">
-                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-[#A39699] pointer-events-none">
-                  Unit/Bln
-                </span>
-              </div>
-
-              <div class="flex items-center justify-between text-[11px] pt-1">
-                <span class="text-[#A39699]">Kategori: Sepi &bull; Normal &bull; Laris</span>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="adjustInput('inputPenjualan', -5)" class="px-2 py-0.5 rounded-lg bg-[#FAF7F5] border border-[#EFE6E4] hover:bg-[#F6EFF0] text-[#7A6F72] font-mono text-xs">-5</button>
-                  <button type="button" onclick="adjustInput('inputPenjualan', 5)" class="px-2 py-0.5 rounded-lg bg-[#FAF7F5] border border-[#EFE6E4] hover:bg-[#F6EFF0] text-[#7A6F72] font-mono text-xs">+5</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="pt-4 space-y-3">
-              <button type="submit" class="w-full btn-beauty-primary text-xs uppercase tracking-wider py-3.5">
-                Hitung Rekomendasi Diskon
-              </button>
-              
-              <a href="hasil.html?stok=65&penjualan=18" id="linkDetailHasil" 
-                class="w-full btn-beauty-secondary text-xs py-2.5">
-                Buka Lembar Audit Perhitungan Lengkap
-              </a>
-            </div>
-
-          </form>
+    <div class="kalkulator">
+      <form id="formHitung" onsubmit="event.preventDefault();" aria-label="Data produk">
+        <noscript><p class="peringatan">Perhitungan butuh JavaScript. Aktifkan JavaScript di browser, lalu muat ulang halaman.</p></noscript>
+        <div class="isian">
+          <label for="inputNamaProduk">Nama produk</label>
+          <p class="bantuan">Boleh dikosongkan.</p>
+          <input type="text" id="inputNamaProduk" placeholder="mis. serum wajah 30 ml" autocomplete="off">
         </div>
 
-        <div class="beauty-card p-6 space-y-3">
-          <div class="flex items-center justify-between border-b border-[#EFE6E4] pb-3">
-            <span class="text-xs font-semibold text-[#7A6F72] uppercase tracking-wider">
-              Derajat Keanggotaan Aktif (&mu;)
-            </span>
-            <span class="text-[11px] text-[#A39699] font-mono">Fuzzifikasi</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 text-xs">
-            <div class="bg-[#FAF7F5] p-3.5 rounded-2xl border border-[#EFE6E4] space-y-1">
-              <div class="font-medium text-[#2A2426]">Stok (<span id="txtStokEcho">65</span> unit)</div>
-              <div class="text-[11px] space-y-0.5 text-[#7A6F72] font-mono pt-1">
-                <div class="flex justify-between"><span>Sedikit:</span> <span id="muStokSedikit" class="font-bold text-[#C44D68]">0.00</span></div>
-                <div class="flex justify-between"><span>Sedang:</span> <span id="muStokSedang" class="font-bold text-[#2A2426]">0.20</span></div>
-                <div class="flex justify-between"><span>Banyak:</span> <span id="muStokBanyak" class="font-bold text-[#C44D68]">0.25</span></div>
-              </div>
+        <div class="isian">
+          <label for="inputStok">Stok yang tersisa</label>
+          <p class="bantuan" id="bantuanStok">Jumlah barang di gudang, dari 0 sampai 100.</p>
+          <div class="baris-angka">
+            <div class="kotak-angka">
+              <input type="number" id="inputStok" min="0" max="100" step="any" placeholder="mis. 65" inputmode="decimal" aria-describedby="bantuanStok catatanStok">
+              <span>buah</span>
             </div>
-
-            <div class="bg-[#FAF7F5] p-3.5 rounded-2xl border border-[#EFE6E4] space-y-1">
-              <div class="font-medium text-[#2A2426]">Penjualan (<span id="txtJualEcho">18</span> unit)</div>
-              <div class="text-[11px] space-y-0.5 text-[#7A6F72] font-mono pt-1">
-                <div class="flex justify-between"><span>Sepi:</span> <span id="muJualSepi" class="font-bold text-[#C44D68]">0.20</span></div>
-                <div class="flex justify-between"><span>Normal:</span> <span id="muJualNormal" class="font-bold text-[#2A2426]">0.30</span></div>
-                <div class="flex justify-between"><span>Laris:</span> <span id="muJualLaris" class="font-bold text-[#A39699]">0.00</span></div>
-              </div>
-            </div>
+            <input type="range" id="geserStok" min="0" max="100" value="0" aria-label="Geser untuk mengubah stok">
           </div>
+          <p class="catatan" id="catatanStok" aria-live="polite"></p>
         </div>
 
-      </div>
-
-      <div class="lg:col-span-7 space-y-6">
-        
-        <div class="beauty-card p-8 bg-gradient-to-br from-white via-[#FCFAF9] to-[#FBF5F6] border-[#E8DCDA] relative overflow-hidden">
-          
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 border-b border-[#EFE6E4] pb-6">
-            <div>
-              <span class="text-xs uppercase tracking-wider font-semibold text-[#A39699] block mb-1">
-                Rekomendasi Diskon Promosi
-              </span>
-              <div class="flex items-baseline gap-3">
-                <span id="outputDiskon" class="font-editorial text-5xl sm:text-6xl text-[#C44D68] font-semibold">
-                  27.35%
-                </span>
-                <span id="outputBadge" class="beauty-badge badge-rose text-xs">
-                  Promo Terarah
-                </span>
-              </div>
+        <div class="isian">
+          <label for="inputPenjualan">Terjual dalam sebulan</label>
+          <p class="bantuan" id="bantuanJual">Perkiraan penjualan per bulan, dari 0 sampai 50.</p>
+          <div class="baris-angka">
+            <div class="kotak-angka">
+              <input type="number" id="inputPenjualan" min="0" max="50" step="any" placeholder="mis. 18" inputmode="decimal" aria-describedby="bantuanJual catatanPenjualan">
+              <span>buah</span>
             </div>
-
-            <div class="bg-white p-3.5 rounded-2xl border border-[#EFE6E4] text-xs space-y-1 max-w-[210px]">
-              <div class="text-[10px] text-[#A39699] uppercase tracking-wider">Formula Sugeno:</div>
-              <div class="font-mono text-[#7A6F72]">z = &Sigma;(&alpha;<sub>i</sub> &times; z<sub>i</sub>) / &Sigma;&alpha;<sub>i</sub></div>
-              <div id="quickMath" class="font-mono font-bold text-[#2A2426] text-[11px] pt-1">
-                = 23.25 / 0.85
-              </div>
-            </div>
+            <input type="range" id="geserPenjualan" min="0" max="50" value="0" aria-label="Geser untuk mengubah jumlah terjual">
           </div>
-
-          <div class="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="bg-white p-4 rounded-2xl border border-[#EFE6E4] space-y-1">
-              <span class="text-xs font-semibold text-[#C44D68] uppercase tracking-wider block">
-                Strategi Promosi Skincare
-              </span>
-              <p id="outputStrategi" class="text-xs text-[#7A6F72] leading-relaxed">
-                Tawarkan diskon bundling serum dengan toner atau voucher pembelian minimal untuk mendorong pembeli mencoba varian ini.
-              </p>
-            </div>
-
-            <div class="bg-white p-4 rounded-2xl border border-[#EFE6E4] space-y-1">
-              <span class="text-xs font-semibold text-[#2A2426] uppercase tracking-wider block">
-                Manajemen Persediaan Gudang
-              </span>
-              <p id="outputStokAction" class="text-xs text-[#7A6F72] leading-relaxed">
-                Pertahankan stok pada batas aman; pantau tanggal kedaluwarsa (PAO) dan rotasi batch persediaan setiap minggu.
-              </p>
-            </div>
-          </div>
-
+          <p class="catatan" id="catatanPenjualan" aria-live="polite"></p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          
-          <div class="beauty-card p-5">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-xs font-semibold text-[#2A2426] uppercase tracking-wider">
-                Kurva Keanggotaan Stok
-              </h3>
-              <span class="text-[10px] font-mono text-[#A39699]">[0, 100] Unit</span>
-            </div>
-            <div class="h-44 w-full">
-              <canvas id="chartStok"></canvas>
-            </div>
+        <div class="contoh">
+          <p>Atau isi dengan contoh:</p>
+          <div>
+            <button type="button" class="tombol" data-stok="65" data-jual="18" data-nama="Serum pelembap">Contoh serum</button>
+            <button type="button" class="tombol" data-stok="25" data-jual="32" data-nama="Krim pelindung kulit">Contoh krim laris</button>
+            <button type="button" class="tombol" data-stok="90" data-jual="5" data-nama="Toner jerawat">Contoh stok menumpuk</button>
           </div>
-
-          <div class="beauty-card p-5">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-xs font-semibold text-[#2A2426] uppercase tracking-wider">
-                Kurva Keanggotaan Penjualan
-              </h3>
-              <span class="text-[10px] font-mono text-[#A39699]">[0, 50] Unit/Bln</span>
-            </div>
-            <div class="h-44 w-full">
-              <canvas id="chartPenjualan"></canvas>
-            </div>
-          </div>
-
         </div>
+      </form>
 
-      </div>
-
+      <section class="label-harga" aria-live="polite">
+        <h2 class="judul-hasil" id="judulHasil">Saran diskon</h2>
+        <p class="angka-besar" id="outputDiskon" hidden></p>
+        <p class="tingkat" id="outputTingkat"></p>
+        <p id="outputAlasan"></p>
+        <div id="rincian">
+          <dl>
+            <dt>Cara promosinya</dt>
+            <dd id="outputStrategi"></dd>
+            <dt>Untuk stok Anda</dt>
+            <dd id="outputStokAction"></dd>
+          </dl>
+          <a href="hasil.html" id="linkDetailHasil" class="tombol tombol-utama">Lihat cara menghitungnya</a>
+        </div>
+      </section>
     </div>
-
   </main>
 
-  <footer class="border-t border-[#EFE6E4] bg-white py-6 px-6 mt-12 text-center text-xs text-[#A39699]">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div>
-        <span class="font-editorial text-sm font-semibold text-[#2A2426]">OptiPromo</span>
-        <span class="ml-1">&bull; Sistem Pakar Logika Fuzzy Sugeno Orde Nol</span>
-      </div>
-      <div>
-        S1 Sistem Informasi &bull; Universitas Lampung &bull; 2026
-      </div>
-    </div>
+  <footer class="kaki">
+    <div class="wadah">Proyek UAS Sistem Pakar, S1 Sistem Informasi, Universitas Lampung, 2026</div>
   </footer>
 
   <script src="assets/optipromo-core.js"></script>
   <script src="assets/optipromo-charts.js"></script>
   <script>
-    function handleStokChange(val) {
-      let num = parseFloat(val);
-      if (isNaN(num)) num = 0;
-      if (num < 0) num = 0;
-      if (num > 100) num = 100;
-      document.getElementById('txtStokEcho').innerText = num;
-      recalculate();
+    const el = id => document.getElementById(id);
+    const bidang = [
+      { input: 'inputStok', geser: 'geserStok', catatan: 'catatanStok', max: 100 },
+      { input: 'inputPenjualan', geser: 'geserPenjualan', catatan: 'catatanPenjualan', max: 50 }
+    ];
+
+    // Baca satu isian. Hasilnya null jika kosong; angka di luar batas disesuaikan.
+    function baca(b) {
+      const teks = el(b.input).value.trim();
+      const nilai = Number(teks);
+      if (teks === '' || Number.isNaN(nilai)) {
+        el(b.catatan).textContent = el(b.input).validity.badInput ? 'Isi dengan angka, misalnya 20.' : '';
+        return null;
+      }
+      const pas = Math.max(0, Math.min(b.max, nilai));
+      el(b.catatan).textContent = pas === nilai ? '' :
+        `Batasnya 0 sampai ${b.max}, jadi dihitung sebagai ${pas}.`;
+      el(b.geser).value = pas;
+      return pas;
     }
 
-    function handlePenjualanChange(val) {
-      let num = parseFloat(val);
-      if (isNaN(num)) num = 0;
-      if (num < 0) num = 0;
-      if (num > 50) num = 50;
-      document.getElementById('txtJualEcho').innerText = num;
-      recalculate();
-    }
+    function hitung() {
+      const [s, p] = bidang.map(baca);
+      const nama = el('inputNamaProduk').value.trim();
+      el('judulHasil').textContent = nama ? `Saran diskon untuk ${nama}` : 'Saran diskon';
 
-    function adjustInput(inputId, delta) {
-      const el = document.getElementById(inputId);
-      let cur = parseFloat(el.value) || 0;
-      let min = parseFloat(el.min) || 0;
-      let max = parseFloat(el.max) || 100;
-      let next = Math.max(min, Math.min(max, cur + delta));
-      el.value = next;
-      if (inputId === 'inputStok') handleStokChange(next);
-      else handlePenjualanChange(next);
-    }
-
-    function loadPreset(s, p, name) {
-      document.getElementById('inputStok').value = s;
-      document.getElementById('inputPenjualan').value = p;
-      if (name) document.getElementById('inputNamaProduk').value = name;
-      document.getElementById('txtStokEcho').innerText = s;
-      document.getElementById('txtJualEcho').innerText = p;
-      recalculate();
-    }
-
-    function recalculate() {
-      const s = parseFloat(document.getElementById('inputStok').value) || 0;
-      const p = parseFloat(document.getElementById('inputPenjualan').value) || 0;
+      const lengkap = s !== null && p !== null;
+      el('rincian').hidden = !lengkap;
+      el('outputDiskon').hidden = !lengkap;
+      if (!lengkap) {
+        el('outputDiskon').textContent = '';
+        el('outputTingkat').textContent = '';
+        el('outputAlasan').textContent = 'Belum ada hasil. Isi stok dan jumlah terjual, atau pilih salah satu contoh.';
+        document.querySelector('.menu a[href^="hasil.html"]').href = 'hasil.html';
+        return;
+      }
 
       const res = hitungOptiPromoFuzzy(s, p);
-
-      document.getElementById('muStokSedikit').innerText = res.fuzzifikasi.muS.sedikit.toFixed(2);
-      document.getElementById('muStokSedang').innerText = res.fuzzifikasi.muS.sedang.toFixed(2);
-      document.getElementById('muStokBanyak').innerText = res.fuzzifikasi.muS.banyak.toFixed(2);
-
-      document.getElementById('muJualSepi').innerText = res.fuzzifikasi.muP.sepi.toFixed(2);
-      document.getElementById('muJualNormal').innerText = res.fuzzifikasi.muP.normal.toFixed(2);
-      document.getElementById('muJualLaris').innerText = res.fuzzifikasi.muP.laris.toFixed(2);
-
-      document.getElementById('outputDiskon').innerText = res.perhitungan.diskonFormatted + '%';
-      document.getElementById('outputStrategi').innerText = res.rekomendasi.strategiPromo;
-      document.getElementById('outputStokAction').innerText = res.rekomendasi.aksiStok;
-
-      document.getElementById('quickMath').innerText = `= ${res.perhitungan.sumNumerator.toFixed(2)} / ${res.perhitungan.sumDenominator.toFixed(2)}`;
-
-      const badge = document.getElementById('outputBadge');
-      badge.innerText = res.rekomendasi.tier;
-
-      document.getElementById('linkDetailHasil').href = `hasil.html?stok=${s}&penjualan=${p}`;
-
-      createFuzzyChart('chartStok', 'stok', s);
-      createFuzzyChart('chartPenjualan', 'penjualan', p);
+      el('outputDiskon').textContent = angka(res.perhitungan.diskonFormatted) + '%';
+      el('outputTingkat').textContent = res.rekomendasi.tier;
+      el('outputAlasan').textContent =
+        `Stok Anda tergolong ${sebutKelompok(res.fuzzifikasi.muS)}, dengan penjualan ${sebutKelompok(res.fuzzifikasi.muP)}.`;
+      el('outputStrategi').textContent = res.rekomendasi.strategiPromo;
+      el('outputStokAction').textContent = res.rekomendasi.aksiStok;
+      const tujuan = 'hasil.html?' + new URLSearchParams({ stok: s, penjualan: p, nama });
+      el('linkDetailHasil').href = tujuan;
+      document.querySelector('.menu a[href^="hasil.html"]').href = tujuan;
     }
 
-    function submitToResult() {
-      const s = document.getElementById('inputStok').value;
-      const p = document.getElementById('inputPenjualan').value;
-      window.location.href = `hasil.html?stok=${s}&penjualan=${p}`;
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      recalculate();
+    bidang.forEach(b => {
+      el(b.input).addEventListener('input', hitung);
+      el(b.geser).addEventListener('input', () => { el(b.input).value = el(b.geser).value; hitung(); });
     });
+    el('inputNamaProduk').addEventListener('input', hitung);
+
+    document.querySelectorAll('[data-stok]').forEach(t => t.addEventListener('click', () => {
+      el('inputStok').value = t.dataset.stok;
+      el('inputPenjualan').value = t.dataset.jual;
+      el('inputNamaProduk').value = t.dataset.nama;
+      hitung();
+    }));
+
+    // Isi kembali angka sebelumnya jika datang dari halaman hasil
+    const awal = new URLSearchParams(window.location.search);
+    [['stok', 'inputStok'], ['penjualan', 'inputPenjualan'], ['nama', 'inputNamaProduk']].forEach(([kunci, id]) => {
+      if (awal.has(kunci)) el(id).value = awal.get(kunci);
+    });
+    hitung();
   </script>
 </body>
 </html>
