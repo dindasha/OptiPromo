@@ -68,7 +68,7 @@ main.wadah { flex: 1; padding-top: 48px; padding-bottom: 96px; }
 .menu a[aria-current="page"] { color: var(--tinta); font-weight: 600; border-bottom-color: var(--beri); }
 
 .kaki { border-top: 1px solid var(--garis); color: var(--abu); font-size: 0.95rem; }
-.kaki .wadah { padding-top: 24px; padding-bottom: 24px; }
+.kaki .wadah { padding-top: 24px; padding-bottom: 24px; text-align: center; }
 
 .pembuka { margin-bottom: 48px; }
 .pembuka p { margin-top: 16px; font-size: 1.2rem; color: var(--abu); max-width: 56ch; }
@@ -283,3 +283,8 @@ details h4 { margin-top: 16px; }
 @media (prefers-reduced-motion: reduce) {
   .menu a { transition: none; }
 }
+
+/* ===== LOGO ===== */
+.merek-logo { display: block; flex: none; width: 56px; height: 56px; border-radius: 50%; }
+.merek:hover .merek-logo { box-shadow: 0 0 0 4px #f6eff0; }
+.merek:active .merek-logo { box-shadow: 0 0 0 4px #eedcda; }
