@@ -20,29 +20,42 @@ const OPTIPROMO_CONFIG = {
     unit: '%'
   },
   rules: [
-    { id: 1, stok: 'Sedikit', penjualan: 'Sepi', z: 10, labelZ: 'Kecil (10%)', strategi: 'Flash Sale Ringan / Voucher Terbatas' },
-    { id: 2, stok: 'Sedikit', penjualan: 'Normal', z: 0, labelZ: 'Nol (0%)', strategi: 'Pertahankan Harga Normal' },
-    { id: 3, stok: 'Sedikit', penjualan: 'Laris', z: 0, labelZ: 'Nol (0%)', strategi: 'Pertahankan Harga & Siapkan Pengadaan Ulang (Restock Alert)' },
-    { id: 4, stok: 'Sedang', penjualan: 'Sepi', z: 25, labelZ: 'Sedang (25%)', strategi: 'Promosi Bundling & Diskon Katalog Kategori' },
-    { id: 5, stok: 'Sedang', penjualan: 'Normal', z: 10, labelZ: 'Kecil (10%)', strategi: 'Diskon Reguler / Minimal Belanja' },
-    { id: 6, stok: 'Sedang', penjualan: 'Laris', z: 0, labelZ: 'Nol (0%)', strategi: 'Pertahankan Margin Keuntungan Maksimal' },
-    { id: 7, stok: 'Banyak', penjualan: 'Sepi', z: 50, labelZ: 'Tinggi (50%)', strategi: 'Mega Clearance Sale / Cuci Gudang Prioritas' },
-    { id: 8, stok: 'Banyak', penjualan: 'Normal', z: 25, labelZ: 'Sedang (25%)', strategi: 'Promo Diskon Bertingkat & Flash Deals' },
-    { id: 9, stok: 'Banyak', penjualan: 'Laris', z: 10, labelZ: 'Kecil (10%)', strategi: 'Diskon Pendorong Volume (Volume Discount)' }
+    { id: 1, stok: 'Sedikit', penjualan: 'Sepi', z: 10, labelZ: 'Kecil (10%)', strategi: 'Voucher terbatas atau promo singkat' },
+    { id: 2, stok: 'Sedikit', penjualan: 'Normal', z: 0, labelZ: 'Nol (0%)', strategi: 'Jual dengan harga normal' },
+    { id: 3, stok: 'Sedikit', penjualan: 'Laris', z: 0, labelZ: 'Nol (0%)', strategi: 'Harga normal dan segera pesan stok baru' },
+    { id: 4, stok: 'Sedang', penjualan: 'Sepi', z: 25, labelZ: 'Sedang (25%)', strategi: 'Paket hemat atau diskon untuk satu jenis produk' },
+    { id: 5, stok: 'Sedang', penjualan: 'Normal', z: 10, labelZ: 'Kecil (10%)', strategi: 'Diskon biasa dengan minimal belanja' },
+    { id: 6, stok: 'Sedang', penjualan: 'Laris', z: 0, labelZ: 'Nol (0%)', strategi: 'Harga normal agar untung tetap penuh' },
+    { id: 7, stok: 'Banyak', penjualan: 'Sepi', z: 50, labelZ: 'Tinggi (50%)', strategi: 'Cuci gudang, utamakan produk ini' },
+    { id: 8, stok: 'Banyak', penjualan: 'Normal', z: 25, labelZ: 'Sedang (25%)', strategi: 'Diskon bertingkat atau promo waktu terbatas' },
+    { id: 9, stok: 'Banyak', penjualan: 'Laris', z: 10, labelZ: 'Kecil (10%)', strategi: 'Diskon untuk pembelian lebih dari satu' }
   ],
+  // manual: isi dengan hasil hitung tangan (contoh: manual: 12.50). Biarkan null jika belum dihitung.
   testCases: [
-    { no: 1, nama: 'Kasus Uji 1 (Manual 1)', stok: 65, penjualan: 18, desc: 'Kondisi Stok Menuju Banyak, Penjualan Agak Sepi' },
-    { no: 2, nama: 'Kasus Uji 2 (Manual 2)', stok: 25, penjualan: 32, desc: 'Kondisi Stok Sedikit-Sedang, Penjualan Normal-Laris' },
-    { no: 3, nama: 'Ekstrem Bawah Minimal', stok: 0, penjualan: 0, desc: 'Stok Habis & Penjualan Nol' },
-    { no: 4, nama: 'Ekstrem Atas Maksimal', stok: 100, penjualan: 50, desc: 'Stok Maksimal & Penjualan Sangat Laris' },
-    { no: 5, nama: 'Stok Sedikit & Laris', stok: 10, penjualan: 45, desc: 'Permintaan Tinggi Barang Hampir Habis' },
-    { no: 6, nama: 'Stok Banyak & Macet/Sepi', stok: 90, penjualan: 5, desc: 'Deadstock / Barang Menumpuk Penjualan Macet' },
-    { no: 7, nama: 'Titik Transisi Stok (20)', stok: 20, penjualan: 25, desc: 'Titik Temu Sedikit & Sedang' },
-    { no: 8, nama: 'Titik Transisi Stok (70)', stok: 70, penjualan: 25, desc: 'Titik Temu Sedang & Banyak' },
-    { no: 9, nama: 'Titik Transisi Jual (15)', stok: 45, penjualan: 15, desc: 'Titik Temu Sepi & Normal pada Puncak Sedang' },
-    { no: 10, nama: 'Titik Transisi Jual (35)', stok: 45, penjualan: 35, desc: 'Titik Temu Normal & Laris pada Puncak Sedang' }
+    { no: 1, nama: 'Contoh hitung tangan 1', stok: 65, penjualan: 18, desc: 'Stok mulai banyak, penjualan agak sepi', manual: null },
+    { no: 2, nama: 'Contoh hitung tangan 2', stok: 25, penjualan: 32, desc: 'Stok antara sedikit dan sedang, penjualan cukup laris', manual: null },
+    { no: 3, nama: 'Angka paling kecil', stok: 0, penjualan: 0, desc: 'Stok habis dan tidak ada penjualan', manual: null },
+    { no: 4, nama: 'Angka paling besar', stok: 100, penjualan: 50, desc: 'Stok penuh dan sangat laris', manual: null },
+    { no: 5, nama: 'Stok sedikit tetapi laris', stok: 10, penjualan: 45, desc: 'Banyak dicari, barang hampir habis', manual: null },
+    { no: 6, nama: 'Stok menumpuk', stok: 90, penjualan: 5, desc: 'Barang banyak, hampir tidak laku', manual: null },
+    { no: 7, nama: 'Batas stok 20', stok: 20, penjualan: 25, desc: 'Peralihan sedikit ke sedang', manual: null },
+    { no: 8, nama: 'Batas stok 70', stok: 70, penjualan: 25, desc: 'Peralihan sedang ke banyak', manual: null },
+    { no: 9, nama: 'Batas penjualan 15', stok: 45, penjualan: 15, desc: 'Peralihan sepi ke normal, stok sedang', manual: null },
+    { no: 10, nama: 'Batas penjualan 35', stok: 45, penjualan: 35, desc: 'Peralihan normal ke laris, stok sedang', manual: null }
   ]
 };
+
+// Tampilkan angka dengan koma desimal, contoh: 27,35
+function angka(nilai, desimal) {
+  const teks = desimal === undefined ? String(nilai) : Number(nilai).toFixed(desimal);
+  return teks.replace('.', ',');
+}
+
+// Kalimat awam untuk kelompok yang cocok, contoh: "antara sedang dan banyak"
+function sebutKelompok(mu) {
+  const aktif = Object.keys(mu).filter(k => mu[k] > 0);
+  return aktif.length > 1 ? 'antara ' + aktif.join(' dan ') : aktif[0];
+}
 
 // Fungsi Keanggotaan Matematis
 function muTrapesiumKiri(x, a, b) {
@@ -209,33 +222,35 @@ function hitungOptiPromoFuzzy(stokVal, penjualanVal) {
   const diskonFinal = sumDenominator === 0 ? 0 : (sumNumerator / sumDenominator);
 
   // Rekomendasi Bisnis & Operasional
-  let tier = 'Harga Normal';
+  let tier = '';
   let badgeColor = 'emerald';
   let strategiPromo = '';
   let aksiStok = '';
 
+  const persen = angka(diskonFinal, 1) + '%';
+
   if (diskonFinal >= 35) {
-    tier = 'Mega Clearance (Cuci Gudang)';
+    tier = 'Diskon besar';
     badgeColor = 'rose';
-    strategiPromo = 'Terapkan diskon agresif flash-sale ' + diskonFinal.toFixed(1) + '%, pasang banner utama beranda e-commerce, dan tawarkan bundling multi-item untuk likuidasi stok secara cepat.';
-    aksiStok = 'Hentikan pengadaan ulang (PO) sementara waktu. Evaluasi biaya simpan gudang dan percepat perputaran ruang simpan sebelum terjadi depresiasi produk.';
+    strategiPromo = 'Beri potongan sekitar ' + persen + ' untuk waktu terbatas. Tampilkan di bagian depan toko atau jual sebagai paket hemat agar stok cepat berkurang.';
+    aksiStok = 'Tunda dulu pembelian stok baru sampai stok berkurang. Periksa juga tanggal kedaluwarsanya.';
   } else if (diskonFinal >= 18) {
-    tier = 'Promo Terarah / Penetrasi Pasar';
+    tier = 'Diskon sedang';
     badgeColor = 'amber';
-    strategiPromo = 'Berikan potongan harga ' + diskonFinal.toFixed(1) + '% dengan skema minimal pembelian tertentu atau kupon voucher kategori agar perputaran barang tetap stabil.';
-    aksiStok = 'Pertahankan level stok pada ambang aman. Pantau tren mingguan sebelum memutuskan repeat order.';
+    strategiPromo = 'Beri potongan sekitar ' + persen + ', misalnya lewat voucher dengan minimal belanja.';
+    aksiStok = 'Pantau penjualan setiap minggu sebelum memesan stok lagi.';
   } else if (diskonFinal > 3) {
-    tier = 'Diskon Ringan Pendorong Volume';
+    tier = 'Diskon kecil';
     badgeColor = 'cyan';
-    strategiPromo = 'Gunakan diskon pancingan ' + diskonFinal.toFixed(1) + '% (misal cashback koin atau subsidi gratis ongkir) untuk mempertahankan retensi pelanggan.';
-    aksiStok = 'Kondisi barang perputaran baik. Siapkan buffer stock untuk mengantisipasi lonjakan musiman.';
+    strategiPromo = 'Potongan sekitar ' + persen + ' sudah cukup. Bisa juga diganti cashback atau gratis ongkir.';
+    aksiStok = 'Periksa stok dan penjualan secara berkala sebelum memesan lagi.';
   } else {
-    tier = 'Harga Normal (Tanpa Diskon)';
+    tier = 'Cukup harga normal';
     badgeColor = 'emerald';
-    strategiPromo = 'Produk memiliki daya tarik dan permintaan organik yang kuat. Pertahankan harga normal untuk memaksimalkan profit margin.';
-    aksiStok = (stok <= 25) 
-      ? 'PERINGATAN RESTOCK: Stok berada pada zona kritis (' + stok + ' unit). Segera terbitkan Purchase Order (PO) agar tidak terjadi kehilangan potensi penjualan.' 
-      : 'Stok dalam batas optimal operasional harian.';
+    strategiPromo = 'Jual dengan harga normal supaya keuntungan tetap penuh.';
+    aksiStok = (stok <= 25)
+      ? 'Stok tinggal ' + angka(stok) + ' buah. Segera pesan lagi supaya tidak kehabisan.'
+      : 'Stok masih cukup untuk saat ini.';
   }
 
   return {
@@ -261,6 +276,8 @@ function hitungOptiPromoFuzzy(stokVal, penjualanVal) {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     OPTIPROMO_CONFIG,
+    angka,
+    sebutKelompok,
     muTrapesiumKiri,
     muTrapesiumKanan,
     muSegitiga,

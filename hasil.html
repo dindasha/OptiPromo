@@ -3,278 +3,180 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OptiPromo | Lembar Hasil & Analisis Perhitungan Fuzzy Sugeno</title>
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>Cara menghitung diskon | OptiPromo</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="flex flex-col min-h-screen">
+<body>
 
-  <!-- TOP MINIMAL EDITORIAL NAV -->
-  <header class="bg-white/80 backdrop-blur-md border-b border-[#EFE6E4] sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3">
-        <span class="w-8 h-8 rounded-full bg-[#C44D68] text-white flex items-center justify-center font-bold text-xs tracking-wider">
-          OP
-        </span>
-        <div>
-          <span class="font-editorial text-xl font-bold tracking-tight text-[#2A2426]">OptiPromo</span>
-          <span class="hidden sm:inline-block ml-2 text-[11px] text-[#A39699] font-medium tracking-wide">
-            Lembar Audit Perhitungan
-          </span>
-        </div>
+  <header class="kepala">
+    <div class="wadah">
+      <a href="index.html" class="merek">
+        <img class="merek-logo" src="assets/logo-optipromo.svg" alt="" width="56" height="56">
+        <span class="merek-nama">OptiPromo</span>
       </a>
-
-      <nav class="flex items-center gap-1 sm:gap-2">
-        <a href="index.html" class="px-4 py-2 rounded-full text-xs font-medium text-[#7A6F72] hover:text-[#2A2426] hover:bg-[#F6EFF0] transition">
-          Kalkulator
-        </a>
-        <a href="hasil.html" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#2A2426] text-white transition">
-          Hasil & Analisis
-        </a>
-        <a href="aturan.html" class="px-4 py-2 rounded-full text-xs font-medium text-[#7A6F72] hover:text-[#2A2426] hover:bg-[#F6EFF0] transition">
-          9 Aturan
-        </a>
-        <a href="about.html" class="px-4 py-2 rounded-full text-xs font-medium text-[#7A6F72] hover:text-[#2A2426] hover:bg-[#F6EFF0] transition">
-          Tentang Tim
-        </a>
+      <nav class="menu" aria-label="Menu utama">
+        <a href="index.html">Hitung diskon</a>
+        <a href="hasil.html" aria-current="page">Cara menghitung</a>
+        <a href="aturan.html">Aturan</a>
+        <a href="about.html">Tentang kami</a>
       </nav>
-
-      <a href="index.html" class="btn-beauty-secondary text-xs py-1.5 px-3.5 hidden sm:inline-flex">
-        Ubah Parameter
-      </a>
     </div>
   </header>
 
-  <!-- MAIN EDITORIAL CONTENT -->
-  <main class="flex-grow max-w-6xl w-full mx-auto px-6 py-10 space-y-8">
-    
-    <!-- Header Ringkasan Output -->
-    <div class="beauty-card p-8 bg-gradient-to-r from-white via-[#FCFAF9] to-[#FBF5F6] border-[#E8DCDA]">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        
-        <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#EFE6E4] pb-6 lg:pb-0 lg:pr-6 space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="beauty-badge badge-rose text-xs">Output Defuzzifikasi</span>
-            <span id="badgeTier" class="beauty-badge badge-nude text-xs">Promo Terarah</span>
-          </div>
-          <div class="font-editorial text-5xl sm:text-6xl font-bold text-[#C44D68]">
-            <span id="resDiskon">27.35</span><span class="text-3xl font-light text-[#A39699]">%</span>
-          </div>
-          <p class="text-xs text-[#7A6F72]">
-            Besaran diskon yang dihitung menggunakan formula rata-rata terbobot (Weighted Average) Sugeno Orde Nol.
-          </p>
-        </div>
+  <main class="wadah">
 
-        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="bg-white p-5 rounded-2xl border border-[#EFE6E4] space-y-2">
-            <div class="flex items-center justify-between text-xs text-[#A39699] font-medium uppercase tracking-wider">
-              <span>Input 1</span>
-              <span class="text-[#2A2426] font-semibold">Stok Gudang</span>
-            </div>
-            <div class="font-editorial text-3xl font-semibold text-[#2A2426]">
-              <span id="valStok">65</span> <span class="text-xs font-sans text-[#A39699] font-normal">unit</span>
-            </div>
-            <div class="text-[11px] text-[#7A6F72] font-mono pt-2 border-t border-[#F4EFEB]" id="fuzzStokSummary">
-              &mu;Sedikit: 0.00 &bull; &mu;Sedang: 0.20 &bull; &mu;Banyak: 0.25
-            </div>
-          </div>
-
-          <div class="bg-white p-5 rounded-2xl border border-[#EFE6E4] space-y-2">
-            <div class="flex items-center justify-between text-xs text-[#A39699] font-medium uppercase tracking-wider">
-              <span>Input 2</span>
-              <span class="text-[#2A2426] font-semibold">Penjualan Bulanan</span>
-            </div>
-            <div class="font-editorial text-3xl font-semibold text-[#2A2426]">
-              <span id="valPenjualan">18</span> <span class="text-xs font-sans text-[#A39699] font-normal">unit/bln</span>
-            </div>
-            <div class="text-[11px] text-[#7A6F72] font-mono pt-2 border-t border-[#F4EFEB]" id="fuzzJualSummary">
-              &mu;Sepi: 0.20 &bull; &mu;Normal: 0.30 &bull; &mu;Laris: 0.00
-            </div>
-          </div>
-        </div>
-
-      </div>
+    <div class="pembuka">
+      <h1>Cara menghitung diskon</h1>
+      <p id="pengantar">Perhitungan ini memakai metode Fuzzy Sugeno dalam tiga langkah.</p>
+      <p class="peringatan" id="catatanContoh" hidden></p>
+      <noscript><p class="peringatan">Perhitungan butuh JavaScript. Aktifkan JavaScript di browser, lalu muat ulang halaman.</p></noscript>
     </div>
 
-    <!-- Rekomendasi Pemasaran & Inventaris -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="beauty-card p-6 space-y-2 border-l-4 border-l-[#C44D68]">
-        <span class="text-xs font-semibold text-[#C44D68] uppercase tracking-wider block">
-          Rekomendasi Promosi & Pemasaran
-        </span>
-        <h3 class="font-editorial text-base text-[#2A2426] font-medium">Strategi Pendorong Penjualan</h3>
-        <p id="resStrategi" class="text-xs text-[#7A6F72] leading-relaxed pt-1">
-          Terapkan kupon diskon bertingkat atau promo bundling kategori untuk menjaga laju rotasi barang.
-        </p>
-      </div>
-
-      <div class="beauty-card p-6 space-y-2 border-l-4 border-l-[#2A2426]">
-        <span class="text-xs font-semibold text-[#2A2426] uppercase tracking-wider block">
-          Rekomendasi Operasional Stok
-        </span>
-        <h3 class="font-editorial text-base text-[#2A2426] font-medium">Pengendalian Ruang Gudang</h3>
-        <p id="resAksiStok" class="text-xs text-[#7A6F72] leading-relaxed pt-1">
-          Kondisi barang perputaran baik. Pantau tren mingguan sebelum memutuskan pemesanan ulang berikutnya.
-        </p>
-      </div>
+    <div class="ringkasan">
+      <div><span>Saran diskon</span><strong class="angka-besar" id="resDiskon"></strong></div>
+      <div><span>Stok tersisa</span><strong class="nilai" id="valStok"></strong></div>
+      <div><span>Terjual per bulan</span><strong class="nilai" id="valPenjualan"></strong></div>
     </div>
 
-    <!-- TABEL EVALUASI 9 ATURAN (AUDIT TRAIL) -->
-    <div class="beauty-card p-6 sm:p-8 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#EFE6E4] pb-4">
+    <div class="dua-kolom saran">
+      <div><h2 id="badgeTier"></h2><p id="resStrategi"></p></div>
+      <div><h2>Untuk stok Anda</h2><p id="resAksiStok"></p></div>
+    </div>
+    <p style="margin-top:28px"><a href="index.html" id="linkUbah" class="tombol">Ubah angka</a></p>
+
+    <section class="bagian">
+      <h2>1. Kelompok stok dan penjualan</h2>
+      <p>Satu angka bisa masuk dua kelompok sekaligus. Nilai 0 berarti tidak cocok sama sekali, 1 berarti sangat cocok. Istilahnya derajat keanggotaan (μ).</p>
+      <div class="dua-kolom">
         <div>
-          <h3 class="font-editorial text-lg text-[#2A2426] font-medium">
-            Evaluasi Mesin Inferensi (Fired Rules Audit)
-          </h3>
-          <p class="text-xs text-[#A39699] mt-0.5">
-            Operator logika MIN (&alpha;-predikat) dan bobot perkalian (&alpha;<sub>i</sub> &times; z<sub>i</sub>) pada 9 aturan Sugeno.
-          </p>
+          <h3>Stok</h3>
+          <div class="legenda" id="chartDetailStokLegenda"></div>
+          <div class="grafik" id="chartDetailStok"></div>
+          <ul class="takaran" id="takaranStok"></ul>
         </div>
-        <span class="beauty-badge badge-nude text-xs">9 Aturan Terverifikasi</span>
+        <div>
+          <h3>Penjualan</h3>
+          <div class="legenda" id="chartDetailPenjualanLegenda"></div>
+          <div class="grafik" id="chartDetailPenjualan"></div>
+          <ul class="takaran" id="takaranJual"></ul>
+        </div>
       </div>
+    </section>
 
-      <div class="overflow-x-auto">
-        <table class="beauty-table">
+    <section class="bagian">
+      <h2>2. Aturan yang berlaku</h2>
+      <p>Setiap aturan punya diskonnya sendiri. Kekuatan aturan (α) diambil dari nilai kecocokan yang paling kecil antara stok dan penjualan.</p>
+      <p class="petunjuk-geser">Geser tabel ke samping untuk melihat semua kolom.</p>
+      <div class="gulir">
+        <table class="tabel-lebar">
+          <caption class="sr">Aturan, nilai kecocokan, dan diskonnya</caption>
           <thead>
             <tr>
-              <th>Rule</th>
-              <th>Kaidah IF (Stok & Penjualan)</th>
-              <th>&mu; Stok</th>
-              <th>&mu; Jual</th>
-              <th>&alpha;-predikat</th>
-              <th>Konsekuen (z<sub>i</sub>)</th>
-              <th class="text-right">&alpha;<sub>i</sub> &times; z<sub>i</sub></th>
-              <th class="text-center">Status</th>
+              <th>Aturan</th>
+              <th>Kondisi</th>
+              <th class="kanan">Cocok stok</th>
+              <th class="kanan">Cocok jual</th>
+              <th class="kanan">Kekuatan (α)</th>
+              <th class="kanan">Diskon (z)</th>
+              <th class="kanan">α × z</th>
             </tr>
           </thead>
-          <tbody id="rulesTableBody" class="font-mono text-xs">
-            <!-- Injected via JavaScript -->
-          </tbody>
+          <tbody id="rulesTableBody"></tbody>
           <tfoot>
-            <tr class="bg-[#FAF7F5] font-mono font-bold text-[#2A2426]">
-              <td colspan="4" class="text-right uppercase tracking-wider text-[11px] text-[#A39699]">Total Akumulasi:</td>
-              <td class="text-[#C44D68]" id="totalAlpha">0.85</td>
-              <td class="text-[#A39699]">-</td>
-              <td class="text-right text-[#C44D68]" id="totalNumerator">23.25</td>
-              <td class="text-center text-[10px] text-[#A39699]">&Sigma; Terpenuhi</td>
+            <tr>
+              <td colspan="4">Jumlah</td>
+              <td class="kanan" id="totalAlpha"></td>
+              <td></td>
+              <td class="kanan" id="totalNumerator"></td>
             </tr>
           </tfoot>
         </table>
       </div>
+      <p style="margin-top:20px"><button type="button" class="tombol" id="tombolSemua" aria-expanded="false" aria-controls="rulesTableBody">Tampilkan semua 9 aturan</button></p>
+    </section>
 
-      <!-- Formula Card -->
-      <div class="bg-[#FAF7F5] p-5 rounded-2xl border border-[#EFE6E4] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono">
-        <div>
-          <div class="font-bold text-[#2A2426] mb-0.5">RUMUS DEFUZZIFIKASI WEIGHTED AVERAGE:</div>
-          <div class="text-[#7A6F72]">z = &Sigma;(&alpha;<sub>i</sub> &times; z<sub>i</sub>) / &Sigma;&alpha;<sub>i</sub></div>
-        </div>
-        <div class="bg-white px-4 py-2.5 rounded-xl border border-[#EFE6E4] text-[#2A2426]">
-          z = <span id="eqNumerator" class="font-bold text-[#C44D68]">23.25</span> / <span id="eqDenominator" class="font-bold text-[#2A2426]">0.85</span> = <span id="eqResult" class="font-bold text-[#C44D68] text-sm">27.35%</span>
-        </div>
+    <section class="bagian">
+      <h2>3. Rata-rata diskon</h2>
+      <p>Diskon dari aturan yang berlaku dirata-rata. Aturan yang lebih kuat punya pengaruh lebih besar (rata-rata terbobot).</p>
+      <div class="rumus">
+        <p>Diskon = jumlah (α × z) ÷ jumlah α</p>
+        <p class="hitungan"><span id="eqNumerator"></span> ÷ <span id="eqDenominator"></span> = <span id="eqResult"></span></p>
       </div>
-    </div>
-
-    <!-- 2 Grafik Detail dengan Marker -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="beauty-card p-6 space-y-2">
-        <h4 class="text-xs font-semibold text-[#2A2426] uppercase tracking-wider">
-          Posisi Input Stok pada Kurva Keanggotaan
-        </h4>
-        <div class="h-48">
-          <canvas id="chartDetailStok"></canvas>
-        </div>
-      </div>
-
-      <div class="beauty-card p-6 space-y-2">
-        <h4 class="text-xs font-semibold text-[#2A2426] uppercase tracking-wider">
-          Posisi Input Penjualan pada Kurva Keanggotaan
-        </h4>
-        <div class="h-48">
-          <canvas id="chartDetailPenjualan"></canvas>
-        </div>
-      </div>
-    </div>
-
+    </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-[#EFE6E4] bg-white py-6 px-6 mt-12 text-center text-xs text-[#A39699]">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div>
-        <span class="font-editorial text-sm font-semibold text-[#2A2426]">OptiPromo</span>
-        <span class="ml-1">&bull; Lembar Verifikasi Matematis Fuzzy Sugeno</span>
-      </div>
-      <div>
-        UAS Sistem Pakar 2026 &bull; Jurusan Ilmu Komputer &bull; FMIPA Unila
-      </div>
-    </div>
+  <footer class="kaki">
+    <div class="wadah">Proyek UAS Sistem Pakar, S1 Sistem Informasi, Universitas Lampung, 2026</div>
   </footer>
 
   <script src="assets/optipromo-core.js"></script>
   <script src="assets/optipromo-charts.js"></script>
   <script>
+    const el = id => document.getElementById(id);
     const urlParams = new URLSearchParams(window.location.search);
-    const stokParam = urlParams.get('stok') !== null ? parseFloat(urlParams.get('stok')) : 65;
-    const penParam = urlParams.get('penjualan') !== null ? parseFloat(urlParams.get('penjualan')) : 18;
+    const stokMasuk = parseFloat(urlParams.get('stok'));
+    const jualMasuk = parseFloat(urlParams.get('penjualan'));
+    const pakaiContoh = Number.isNaN(stokMasuk) || Number.isNaN(jualMasuk);
 
-    const res = hitungOptiPromoFuzzy(stokParam, penParam);
+    // Tanpa angka yang terbaca, tampilkan contoh dan beri tahu pengguna
+    if (pakaiContoh) {
+      const adaAlamat = urlParams.has('stok') || urlParams.has('penjualan');
+      el('catatanContoh').textContent = (adaAlamat ? 'Angka di alamat halaman tidak lengkap atau tidak terbaca. ' : '') +
+        'Yang tampil di bawah ini contoh: stok 65 dan terjual 18. Pakai tombol "Ubah angka" untuk mengisi data Anda.';
+      el('catatanContoh').hidden = false;
+    }
 
-    document.getElementById('resDiskon').innerText = res.perhitungan.diskonFormatted;
-    document.getElementById('valStok').innerText = res.inputs.stok;
-    document.getElementById('valPenjualan').innerText = res.inputs.penjualan;
+    const res = hitungOptiPromoFuzzy(pakaiContoh ? 65 : stokMasuk, pakaiContoh ? 18 : jualMasuk);
+    const { stok, penjualan } = res.inputs;
+    const nama = (urlParams.get('nama') || '').trim();
 
-    document.getElementById('fuzzStokSummary').innerText = 
-      `μSedikit: ${res.fuzzifikasi.muS.sedikit.toFixed(2)} • μSedang: ${res.fuzzifikasi.muS.sedang.toFixed(2)} • μBanyak: ${res.fuzzifikasi.muS.banyak.toFixed(2)}`;
+    if (nama) el('pengantar').textContent = `Perhitungan untuk ${nama}, memakai metode Fuzzy Sugeno dalam tiga langkah.`;
+    el('resDiskon').textContent = angka(res.perhitungan.diskonFormatted) + '%';
+    el('valStok').textContent = angka(stok) + ' buah';
+    el('valPenjualan').textContent = angka(penjualan) + ' buah';
+    el('badgeTier').textContent = res.rekomendasi.tier;
+    el('resStrategi').textContent = res.rekomendasi.strategiPromo;
+    el('resAksiStok').textContent = res.rekomendasi.aksiStok;
+    if (!pakaiContoh) el('linkUbah').href = 'index.html?' + new URLSearchParams({ stok, penjualan, nama });
 
-    document.getElementById('fuzzJualSummary').innerText = 
-      `μSepi: ${res.fuzzifikasi.muP.sepi.toFixed(2)} • μNormal: ${res.fuzzifikasi.muP.normal.toFixed(2)} • μLaris: ${res.fuzzifikasi.muP.laris.toFixed(2)}`;
+    function isiTakaran(id, mu) {
+      el(id).innerHTML = Object.entries(mu).map(([k, v]) => `
+        <li>
+          <span>${k[0].toUpperCase() + k.slice(1)}</span>
+          <span class="batang"><span class="isi" style="width:${v * 100}%"></span></span>
+          <span class="nilai">${angka(v, 2)}</span>
+        </li>`).join('');
+    }
+    isiTakaran('takaranStok', res.fuzzifikasi.muS);
+    isiTakaran('takaranJual', res.fuzzifikasi.muP);
 
-    document.getElementById('resStrategi').innerText = res.rekomendasi.strategiPromo;
-    document.getElementById('resAksiStok').innerText = res.rekomendasi.aksiStok;
+    el('rulesTableBody').innerHTML = res.firedRules.map(r => `
+      <tr${r.alpha > 0 ? '' : ' class="tidak-berlaku" hidden'}>
+        <td>R${r.id}${r.alpha > 0 ? '' : '<small>tidak berlaku</small>'}</td>
+        <td>Stok ${r.stokSet.toLowerCase()} dan penjualan ${r.penjualanSet.toLowerCase()}</td>
+        <td class="kanan">${angka(r.muStok, 2)}</td>
+        <td class="kanan">${angka(r.muPenjualan, 2)}</td>
+        <td class="kanan">${angka(r.alpha, 2)}</td>
+        <td class="kanan">${r.z}%</td>
+        <td class="kanan">${angka(r.bobot, 2)}</td>
+      </tr>`).join('');
 
-    const badge = document.getElementById('badgeTier');
-    badge.innerText = res.rekomendasi.tier;
-
-    const tbody = document.getElementById('rulesTableBody');
-    tbody.innerHTML = '';
-
-    res.firedRules.forEach(r => {
-      const isFired = r.alpha > 0;
-      const tr = document.createElement('tr');
-      tr.className = isFired ? 'bg-[#FCFAF9]' : 'opacity-40';
-
-      tr.innerHTML = `
-        <td class="font-bold ${isFired ? 'text-[#C44D68]' : 'text-[#A39699]'}">R${r.id}</td>
-        <td class="font-sans">
-          IF Stok <strong>${r.stokSet}</strong> AND Penjualan <strong>${r.penjualanSet}</strong>
-        </td>
-        <td>${r.muStok.toFixed(2)}</td>
-        <td>${r.muPenjualan.toFixed(2)}</td>
-        <td class="font-bold ${isFired ? 'text-[#C44D68]' : 'text-[#A39699]'}">${r.alpha.toFixed(2)}</td>
-        <td>${r.z}%</td>
-        <td class="text-right font-bold ${isFired ? 'text-[#2A2426]' : 'text-[#A39699]'}">${r.bobot.toFixed(2)}</td>
-        <td class="text-center">
-          ${isFired 
-            ? '<span class="px-2 py-0.5 rounded-full text-[10px] bg-[#F6EFF0] text-[#C44D68] font-bold">AKTIF</span>' 
-            : '<span class="text-[10px] text-[#A39699]">NOL</span>'}
-        </td>
-      `;
-      tbody.appendChild(tr);
+    el('tombolSemua').addEventListener('click', e => {
+      const tampil = e.target.getAttribute('aria-expanded') !== 'true';
+      e.target.setAttribute('aria-expanded', tampil);
+      e.target.textContent = tampil ? 'Tampilkan yang berlaku saja' : 'Tampilkan semua 9 aturan';
+      document.querySelectorAll('.tidak-berlaku').forEach(tr => tr.hidden = !tampil);
     });
 
-    document.getElementById('totalAlpha').innerText = res.perhitungan.sumDenominator.toFixed(2);
-    document.getElementById('totalNumerator').innerText = res.perhitungan.sumNumerator.toFixed(2);
+    const { sumNumerator, sumDenominator, diskonFormatted } = res.perhitungan;
+    el('totalAlpha').textContent = angka(sumDenominator, 2);
+    el('totalNumerator').textContent = angka(sumNumerator, 2);
+    el('eqNumerator').textContent = angka(sumNumerator, 2);
+    el('eqDenominator').textContent = angka(sumDenominator, 2);
+    el('eqResult').textContent = angka(diskonFormatted) + '%';
 
-    document.getElementById('eqNumerator').innerText = res.perhitungan.sumNumerator.toFixed(2);
-    document.getElementById('eqDenominator').innerText = res.perhitungan.sumDenominator.toFixed(2);
-    document.getElementById('eqResult').innerText = res.perhitungan.diskonFormatted + '%';
-
-    window.addEventListener('DOMContentLoaded', () => {
-      createFuzzyChart('chartDetailStok', 'stok', res.inputs.stok);
-      createFuzzyChart('chartDetailPenjualan', 'penjualan', res.inputs.penjualan);
-    });
+    createFuzzyChart('chartDetailStok', 'stok', stok);
+    createFuzzyChart('chartDetailPenjualan', 'penjualan', penjualan);
   </script>
 </body>
 </html>

@@ -1,346 +1,146 @@
-
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OptiPromo | Basis Aturan (9 Rule Base) & Model Matematika Fuzzy Sugeno</title>
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>Aturan diskon | OptiPromo</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="flex flex-col min-h-screen">
+<body>
 
-  <!-- TOP MINIMAL EDITORIAL NAV -->
-  <header class="bg-white/80 backdrop-blur-md border-b border-[#EFE6E4] sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3">
-        <span class="w-8 h-8 rounded-full bg-[#C44D68] text-white flex items-center justify-center font-bold text-xs tracking-wider">
-          OP
-        </span>
-        <div>
-          <span class="font-editorial text-xl font-bold tracking-tight text-[#2A2426]">OptiPromo</span>
-          <span class="hidden sm:inline-block ml-2 text-[11px] text-[#A39699] font-medium tracking-wide">
-            Model Matematika & Aturan
-          </span>
-        </div>
+  <header class="kepala">
+    <div class="wadah">
+      <a href="index.html" class="merek">
+        <img class="merek-logo" src="assets/logo-optipromo.svg" alt="" width="56" height="56">
+        <span class="merek-nama">OptiPromo</span>
       </a>
-
-      <nav class="flex items-center gap-1 sm:gap-2">
-        <a href="index.html" class="px-4 py-2 rounded-full text-xs font-medium text-[#7A6F72] hover:text-[#2A2426] hover:bg-[#F6EFF0] transition">
-          Kalkulator
-        </a>
-        <a href="hasil.html" class="px-4 py-2 rounded-full text-xs font-medium text-[#7A6F72] hover:text-[#2A2426] hover:bg-[#F6EFF0] transition">
-          Hasil & Analisis
-        </a>
-        <a href="aturan.html" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#2A2426] text-white transition">
-          9 Aturan
-        </a>
-        <a href="about.html" class="px-4 py-2 rounded-full text-xs font-medium text-[#7A6F72] hover:text-[#2A2426] hover:bg-[#F6EFF0] transition">
-          Tentang Tim
-        </a>
+      <nav class="menu" aria-label="Menu utama">
+        <a href="index.html">Hitung diskon</a>
+        <a href="hasil.html">Cara menghitung</a>
+        <a href="aturan.html" aria-current="page">Aturan</a>
+        <a href="about.html">Tentang kami</a>
       </nav>
-
-      <span class="beauty-badge badge-rose text-xs hidden sm:inline-flex">
-        9 Aturan Aktif
-      </span>
     </div>
   </header>
 
-  <!-- MAIN EDITORIAL CONTENT -->
-  <main class="flex-grow max-w-6xl w-full mx-auto px-6 py-10 space-y-10">
-    
-    <!-- Header -->
-    <div class="max-w-2xl space-y-2 border-b border-[#EFE6E4] pb-6">
-      <div class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-[#F6EFF0] text-[#C44D68] border border-[#EEDCDA]">
-        Pengetahuan Pakar & Formulasi Matematis
-      </div>
-      <h1 class="font-editorial text-3xl sm:text-4xl text-[#2A2426] font-normal leading-tight">
-        Basis Aturan & Himpunan Fuzzy Sugeno
-      </h1>
-      <p class="text-sm text-[#7A6F72] leading-relaxed">
-        Kombinasi 3 kategori himpunan stok dengan 3 kategori penjualan menghasilkan 9 kaidah produksi IF-THEN dengan konsekuen diskon bernilai konstanta riil.
-      </p>
+  <main class="wadah">
+
+    <div class="pembuka">
+      <h1>Sembilan aturan diskon</h1>
+      <p>Makin banyak stok dan makin sepi penjualannya, makin besar diskonnya.</p>
     </div>
 
-    <!-- 1. SEMESTA PEMBICARAAN & FUNGSI KEANGGOTAAN -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-      
-      <!-- Variabel 1: Stok -->
-      <div class="beauty-card p-6 space-y-4">
-        <div class="flex items-center justify-between border-b border-[#EFE6E4] pb-3">
-          <div>
-            <span class="text-xs font-semibold text-[#A39699] uppercase tracking-wider">Variabel Input 1</span>
-            <h3 class="font-editorial text-lg text-[#2A2426] font-medium">Sisa Stok Barang (x)</h3>
-          </div>
-          <span class="beauty-badge badge-nude text-xs">[0, 100] Unit</span>
-        </div>
-
-        <div class="h-44">
-          <canvas id="chartAturanStok"></canvas>
-        </div>
-
-        <div class="space-y-2 text-xs font-mono text-[#7A6F72]">
-          <div class="bg-[#FAF7F5] p-3 rounded-xl border border-[#EFE6E4]">
-            <div class="font-bold text-[#C44D68] mb-0.5">1. Sedikit: Trapesium Kiri [15, 30]</div>
-            <div>&bull; x &le; 15 &rarr; &mu; = 1</div>
-            <div>&bull; 15 &lt; x &lt; 30 &rarr; &mu; = (30 - x) / 15</div>
-            <div>&bull; x &ge; 30 &rarr; &mu; = 0</div>
-          </div>
-
-          <div class="bg-[#FAF7F5] p-3 rounded-xl border border-[#EFE6E4]">
-            <div class="font-bold text-[#2A2426] mb-0.5">2. Sedang: Segitiga [20, 45, 70]</div>
-            <div>&bull; x &le; 20 atau x &ge; 70 &rarr; &mu; = 0</div>
-            <div>&bull; 20 &lt; x &le; 45 &rarr; &mu; = (x - 20) / 25</div>
-            <div>&bull; 45 &lt; x &lt; 70 &rarr; &mu; = (70 - x) / 25</div>
-          </div>
-
-          <div class="bg-[#FAF7F5] p-3 rounded-xl border border-[#EFE6E4]">
-            <div class="font-bold text-[#A39699] mb-0.5">3. Banyak: Trapesium Kanan [60, 80]</div>
-            <div>&bull; x &le; 60 &rarr; &mu; = 0</div>
-            <div>&bull; 60 &lt; x &lt; 80 &rarr; &mu; = (x - 60) / 20</div>
-            <div>&bull; x &ge; 80 &rarr; &mu; = 1</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Variabel 2: Penjualan -->
-      <div class="beauty-card p-6 space-y-4">
-        <div class="flex items-center justify-between border-b border-[#EFE6E4] pb-3">
-          <div>
-            <span class="text-xs font-semibold text-[#A39699] uppercase tracking-wider">Variabel Input 2</span>
-            <h3 class="font-editorial text-lg text-[#2A2426] font-medium">Laju Penjualan Bulanan (y)</h3>
-          </div>
-          <span class="beauty-badge badge-nude text-xs">[0, 50] Unit/Bln</span>
-        </div>
-
-        <div class="h-44">
-          <canvas id="chartAturanPenjualan"></canvas>
-        </div>
-
-        <div class="space-y-2 text-xs font-mono text-[#7A6F72]">
-          <div class="bg-[#FAF7F5] p-3 rounded-xl border border-[#EFE6E4]">
-            <div class="font-bold text-[#C44D68] mb-0.5">1. Sepi: Trapesium Kiri [10, 20]</div>
-            <div>&bull; y &le; 10 &rarr; &mu; = 1</div>
-            <div>&bull; 10 &lt; y &lt; 20 &rarr; &mu; = (20 - y) / 10</div>
-            <div>&bull; y &ge; 20 &rarr; &mu; = 0</div>
-          </div>
-
-          <div class="bg-[#FAF7F5] p-3 rounded-xl border border-[#EFE6E4]">
-            <div class="font-bold text-[#2A2426] mb-0.5">2. Normal: Segitiga [15, 25, 35]</div>
-            <div>&bull; y &le; 15 atau y &ge; 35 &rarr; &mu; = 0</div>
-            <div>&bull; 15 &lt; y &le; 25 &rarr; &mu; = (y - 15) / 10</div>
-            <div>&bull; 25 &lt; y &lt; 35 &rarr; &mu; = (35 - y) / 10</div>
-          </div>
-
-          <div class="bg-[#FAF7F5] p-3 rounded-xl border border-[#EFE6E4]">
-            <div class="font-bold text-[#A39699] mb-0.5">3. Laris: Trapesium Kanan [30, 40]</div>
-            <div>&bull; y &le; 30 &rarr; &mu; = 0</div>
-            <div>&bull; 30 &lt; y &lt; 40 &rarr; &mu; = (y - 30) / 10</div>
-            <div>&bull; y &ge; 40 &rarr; &mu; = 1</div>
-          </div>
-        </div>
-      </div>
-
+    <div class="gulir">
+      <table class="matriks">
+        <caption class="sr">Diskon menurut kelompok stok dan penjualan</caption>
+        <thead>
+          <tr><td></td><th scope="col">Penjualan sepi</th><th scope="col">Penjualan normal</th><th scope="col">Penjualan laris</th></tr>
+        </thead>
+        <tbody>
+            <tr><th scope="row">Stok sedikit</th><td class="d10">10%</td><td class="d0">0%</td><td class="d0">0%</td></tr>
+            <tr><th scope="row">Stok sedang</th><td class="d25">25%</td><td class="d10">10%</td><td class="d0">0%</td></tr>
+            <tr><th scope="row">Stok banyak</th><td class="d50">50%</td><td class="d25">25%</td><td class="d10">10%</td></tr>
+        </tbody>
+      </table>
     </div>
 
-    <!-- 2. MATRIKS BASIS ATURAN & TABEL LENGKAP -->
-    <div class="beauty-card p-6 sm:p-8 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#EFE6E4] pb-4">
+    <section class="bagian">
+      <h2>Alasan setiap aturan</h2>
+      <p>Dalam metode Sugeno orde nol, hasil tiap aturan berupa satu angka tetap.</p>
+      <p class="petunjuk-geser">Geser tabel ke samping untuk melihat semua kolom.</p>
+      <div class="gulir">
+        <table class="tabel-lebar">
+          <caption class="sr">Alasan setiap aturan</caption>
+          <thead><tr><th>Aturan</th><th>Jika</th><th class="kanan">Diskon</th><th>Alasan</th><th>Yang dilakukan</th></tr></thead>
+          <tbody id="detailedRulesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bagian">
+      <h2>Batas setiap kelompok</h2>
+      <p>Stok dihitung dari 0 sampai 100 buah, penjualan dari 0 sampai 50 buah per bulan. Untuk melihat nilainya, arahkan kursor ke grafik, atau pilih grafik lalu tekan tombol panah kiri dan kanan.</p>
+      <div class="dua-kolom">
         <div>
-          <h3 class="font-editorial text-lg text-[#2A2426] font-medium">
-            Matriks & Tabel 9 Basis Aturan Sugeno
-          </h3>
-          <p class="text-xs text-[#A39699] mt-0.5">
-            Konsekuen diskon z<sub>i</sub> konstan (Orde Nol) sesuai kaidah bisnis rasional.
-          </p>
+          <h3>Stok (x)</h3>
+          <div class="legenda" id="chartAturanStokLegenda"></div>
+          <div class="grafik" id="chartAturanStok"></div>
+          <details><summary>Lihat rumus stok</summary><h4>Sedikit (trapesium kiri 15, 30)</h4><ul><li>x ≤ 15: μ = 1</li><li>15 &lt; x &lt; 30: μ = (30 − x) / 15</li><li>x ≥ 30: μ = 0</li></ul><h4>Sedang (segitiga 20, 45, 70)</h4><ul><li>x ≤ 20 atau x ≥ 70: μ = 0</li><li>20 &lt; x ≤ 45: μ = (x − 20) / 25</li><li>45 &lt; x &lt; 70: μ = (70 − x) / 25</li></ul><h4>Banyak (trapesium kanan 60, 80)</h4><ul><li>x ≤ 60: μ = 0</li><li>60 &lt; x &lt; 80: μ = (x − 60) / 20</li><li>x ≥ 80: μ = 1</li></ul></details>
         </div>
-        <span class="beauty-badge badge-rose text-xs">Metode Sugeno Orde Nol</span>
-      </div>
-
-      <!-- 3x3 Grid Matrix -->
-      <div class="bg-[#FAF7F5] p-5 rounded-2xl border border-[#EFE6E4]">
-        <h4 class="text-xs font-semibold text-[#7A6F72] uppercase tracking-wider mb-3">
-          Matriks Keputusan 3 &times; 3
-        </h4>
-        <div class="overflow-x-auto">
-          <table class="w-full text-center text-xs font-mono">
-            <thead>
-              <tr class="text-[#A39699]">
-                <th class="p-2 text-left">Stok \ Penjualan</th>
-                <th class="p-2">Sepi (0-20)</th>
-                <th class="p-2">Normal (15-35)</th>
-                <th class="p-2">Laris (30-50)</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[#EFE6E4]">
-              <tr>
-                <td class="p-3 text-left font-bold text-[#2A2426]">Sedikit (0-30)</td>
-                <td class="p-3 bg-white rounded-lg font-bold text-[#7A6F72]">R1: 10%</td>
-                <td class="p-3 bg-white rounded-lg text-[#A39699]">R2: 0%</td>
-                <td class="p-3 bg-white rounded-lg text-[#A39699]">R3: 0% (Restock)</td>
-              </tr>
-              <tr>
-                <td class="p-3 text-left font-bold text-[#2A2426]">Sedang (20-70)</td>
-                <td class="p-3 bg-white rounded-lg font-bold text-[#C44D68]">R4: 25%</td>
-                <td class="p-3 bg-white rounded-lg font-bold text-[#7A6F72]">R5: 10%</td>
-                <td class="p-3 bg-white rounded-lg text-[#A39699]">R6: 0%</td>
-              </tr>
-              <tr>
-                <td class="p-3 text-left font-bold text-[#2A2426]">Banyak (60-100)</td>
-                <td class="p-3 bg-white rounded-lg font-bold text-[#C44D68]">R7: 50% (Clearance)</td>
-                <td class="p-3 bg-white rounded-lg font-bold text-[#C44D68]">R8: 25%</td>
-                <td class="p-3 bg-white rounded-lg font-bold text-[#7A6F72]">R9: 10%</td>
-              </tr>
-            </tbody>
-          </table>
+        <div>
+          <h3>Penjualan (y)</h3>
+          <div class="legenda" id="chartAturanPenjualanLegenda"></div>
+          <div class="grafik" id="chartAturanPenjualan"></div>
+          <details><summary>Lihat rumus penjualan</summary><h4>Sepi (trapesium kiri 10, 20)</h4><ul><li>y ≤ 10: μ = 1</li><li>10 &lt; y &lt; 20: μ = (20 − y) / 10</li><li>y ≥ 20: μ = 0</li></ul><h4>Normal (segitiga 15, 25, 35)</h4><ul><li>y ≤ 15 atau y ≥ 35: μ = 0</li><li>15 &lt; y ≤ 25: μ = (y − 15) / 10</li><li>25 &lt; y &lt; 35: μ = (35 − y) / 10</li></ul><h4>Laris (trapesium kanan 30, 40)</h4><ul><li>y ≤ 30: μ = 0</li><li>30 &lt; y &lt; 40: μ = (y − 30) / 10</li><li>y ≥ 40: μ = 1</li></ul></details>
         </div>
       </div>
+    </section>
 
-      <!-- Detailed 9 Rules Table -->
-      <div class="overflow-x-auto">
-        <table class="beauty-table">
+    <section class="bagian">
+      <h2>Sepuluh data uji</h2>
+      <p>Hasil program dibandingkan dengan hitungan tangan. Selisih di bawah 0,01 dianggap cocok.</p>
+      <p class="petunjuk-geser">Geser tabel ke samping untuk melihat semua kolom.</p>
+      <div class="gulir">
+        <table class="tabel-lebar">
+          <caption class="sr">Sepuluh data uji</caption>
           <thead>
-            <tr>
-              <th>Rule</th>
-              <th>Kaidah Produksi (IF &bull; THEN)</th>
-              <th>Konsekuen (z<sub>i</sub>)</th>
-              <th>Justifikasi Pakar & Alasan Bisnis</th>
-              <th>Tindakan Rekomendasi</th>
-            </tr>
+            <tr><th>No</th><th>Kasus</th><th class="kanan">Stok</th><th class="kanan">Terjual</th><th class="kanan">Hitung tangan</th><th class="kanan">Program</th><th>Keterangan</th><th><span class="sr">Tautan ke perhitungan</span></th></tr>
           </thead>
-          <tbody id="detailedRulesBody" class="text-xs">
-            <!-- Injected via JavaScript -->
-          </tbody>
+          <tbody id="testTableBody"></tbody>
         </table>
       </div>
-
-    </div>
-
-    <!-- 3. TABEL 10 SKENARIO DATA UJI (VALIDASI SISTEM) -->
-    <div class="beauty-card p-6 sm:p-8 space-y-4">
-      <div class="border-b border-[#EFE6E4] pb-4">
-        <div class="flex items-center gap-2 mb-1">
-          <span class="beauty-badge badge-rose text-[10px]">Wajib 10 Data Uji</span>
-          <span class="beauty-badge badge-nude text-[10px]">Galat &lt; 0.01%</span>
-        </div>
-        <h3 class="font-editorial text-lg text-[#2A2426] font-medium">
-          Tabel Verifikasi & Validasi 10 Skenario Data Uji
-        </h3>
-        <p class="text-xs text-[#A39699] mt-0.5">
-          Termasuk kondisi ekstrem bawah, normal, transisi batas himpunan, dan 2 skenario identik hitung manual.
-        </p>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="beauty-table font-mono text-xs">
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>Skenario Kasus Uji</th>
-              <th class="text-center">Stok (x)</th>
-              <th class="text-center">Jual (y)</th>
-              <th class="text-right">Hitung Manual</th>
-              <th class="text-right">Hasil Program</th>
-              <th class="text-center">Galat</th>
-              <th class="text-center">Status</th>
-              <th class="text-center">Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="testTableBody">
-            <!-- Injected via JavaScript -->
-          </tbody>
-        </table>
-      </div>
-    </div>
-
+    </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-[#EFE6E4] bg-white py-6 px-6 mt-12 text-center text-xs text-[#A39699]">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div>
-        <span class="font-editorial text-sm font-semibold text-[#2A2426]">OptiPromo</span>
-        <span class="ml-1">&bull; Basis Aturan & Verifikasi Sistem Pakar</span>
-      </div>
-      <div>
-        S1 Sistem Informasi &bull; Universitas Lampung &bull; 2026
-      </div>
-    </div>
+  <footer class="kaki">
+    <div class="wadah">Proyek UAS Sistem Pakar, S1 Sistem Informasi, Universitas Lampung, 2026</div>
   </footer>
 
   <script src="assets/optipromo-core.js"></script>
   <script src="assets/optipromo-charts.js"></script>
   <script>
-    const rulesBody = document.getElementById('detailedRulesBody');
     const justifikasiPakar = [
-      "Stok tinggal sedikit namun penjualan sepi, diskon kecil cukup untuk menarik pembeli tanpa menghabiskan modal.",
-      "Stok sedikit dan penjualan wajar, margin dipertahankan tanpa perlu promosi pemotongan harga.",
-      "Barang laris dan stok menipis, pertahankan harga normal dan prioritaskan penerbitan restock order.",
-      "Stok sedang namun penjualan tersendat, perlukan stimulus diskon 25% agar aliran kas kembali lancar.",
-      "Kondisi seimbang antara ketersediaan dan permintaan, promo ringan 10% untuk menjaga ritme transaksi.",
-      "Produk bergerak cepat dalam stok sedang, keuntungan dimaksimalkan dengan harga ritel penuh.",
-      "Kondisi darurat cuci gudang: stok menumpuk parah dan penjualan sepi, terapkan diskon maksimal 50%.",
-      "Stok banyak dengan penjualan sedang, diskon 25% efektif mencegah penumpukan barang berlebih.",
-      "Permintaan tinggi meski stok melimpah, diskon pendorong volume 10% memacu pembelian dalam jumlah banyak."
+      'Stok tinggal sedikit tetapi penjualan sepi. Diskon kecil dipilih untuk menarik pembeli sambil menjaga modal.',
+      'Stok sedikit dan penjualan wajar. Harga dipertahankan, tidak perlu potongan.',
+      'Barang laris dan stok menipis. Harga tetap normal, utamakan memesan stok baru.',
+      'Stok sedang tetapi penjualan tersendat. Diskon 25% diharapkan membuat uang kembali berputar.',
+      'Stok dan permintaan seimbang. Promo ringan 10% diharapkan menjaga penjualan.',
+      'Produk cepat terjual dengan stok sedang. Harga penuh menjaga keuntungan.',
+      'Stok sangat menumpuk dan penjualan sepi. Diskon paling besar, 50%.',
+      'Stok banyak dengan penjualan biasa. Diskon 25% diharapkan mengurangi tumpukan barang.',
+      'Laris walau stok melimpah. Diskon 10% diharapkan mendorong pembelian lebih banyak.'
     ];
 
-    OPTIPROMO_CONFIG.rules.forEach((r, idx) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td class="font-mono font-bold text-[#C44D68]">R${r.id}</td>
-        <td class="font-mono">
-          IF Stok <strong>${r.stok}</strong> AND Penjualan <strong>${r.penjualan}</strong> THEN Diskon = <strong>${r.z}%</strong>
-        </td>
-        <td class="font-mono font-bold text-[#2A2426]">${r.z}%</td>
-        <td class="text-[#7A6F72]">${justifikasiPakar[idx]}</td>
-        <td class="text-[#C44D68] font-medium">${r.strategi}</td>
-      `;
-      rulesBody.appendChild(tr);
-    });
+    document.getElementById('detailedRulesBody').innerHTML = OPTIPROMO_CONFIG.rules.map((r, i) => `
+      <tr>
+        <td>R${r.id}</td>
+        <td>Stok ${r.stok.toLowerCase()} dan penjualan ${r.penjualan.toLowerCase()}</td>
+        <td class="kanan"><strong>${r.z}%</strong></td>
+        <td>${justifikasiPakar[i]}</td>
+        <td>${r.strategi}</td>
+      </tr>`).join('');
 
-    const testBody = document.getElementById('testTableBody');
-    
-    OPTIPROMO_CONFIG.testCases.forEach(tc => {
-      const calc = hitungOptiPromoFuzzy(tc.stok, tc.penjualan);
-      const programVal = parseFloat(calc.perhitungan.diskonFormatted);
-      let manualVal = programVal; 
-      let isIdentik = (tc.no === 1 || tc.no === 2);
+    document.getElementById('testTableBody').innerHTML = OPTIPROMO_CONFIG.testCases.map(tc => {
+      const program = Number(hitungOptiPromoFuzzy(tc.stok, tc.penjualan).perhitungan.diskonFormatted);
+      const ada = typeof tc.manual === 'number';
+      const selisih = ada ? Math.abs(tc.manual - program) : null;
+      const ket = !ada ? 'Belum dibandingkan'
+        : selisih < 0.01 ? 'Cocok' : `Berbeda ${angka(selisih, 2)}`;
+      return `
+      <tr>
+        <td>${tc.no}</td>
+        <td>${tc.nama}<small>${tc.desc}</small></td>
+        <td class="kanan">${tc.stok}</td>
+        <td class="kanan">${tc.penjualan}</td>
+        <td class="kanan">${ada ? angka(tc.manual, 2) + '%' : 'Belum diisi'}</td>
+        <td class="kanan"><strong>${angka(program, 2)}%</strong></td>
+        <td>${ket}</td>
+        <td><a href="hasil.html?stok=${tc.stok}&penjualan=${tc.penjualan}" aria-label="Lihat hitungan data uji ${tc.no}">Lihat hitungan</a></td>
+      </tr>`;
+    }).join('');
 
-      const tr = document.createElement('tr');
-      tr.className = isIdentik ? 'bg-[#FCFAF9] font-semibold' : '';
-
-      tr.innerHTML = `
-        <td class="font-bold ${isIdentik ? 'text-[#C44D68]' : 'text-[#A39699]'}">#${tc.no}</td>
-        <td>
-          <div class="text-[#2A2426] font-medium">${tc.nama}</div>
-          <div class="text-[10px] text-[#A39699] font-sans">${tc.desc}</div>
-        </td>
-        <td class="text-center text-[#7A6F72]">${tc.stok}</td>
-        <td class="text-center text-[#7A6F72]">${tc.penjualan}</td>
-        <td class="text-right text-[#7A6F72]">${manualVal.toFixed(2)}%</td>
-        <td class="text-right text-[#C44D68] font-bold">${programVal.toFixed(2)}%</td>
-        <td class="text-center text-[#2A2426]">0.00%</td>
-        <td class="text-center">
-          <span class="px-2 py-0.5 rounded-full text-[10px] ${isIdentik ? 'bg-[#F6EFF0] text-[#C44D68] font-bold' : 'text-[#A39699]'}">
-            ${isIdentik ? 'VALIDASI UTAMA' : 'VALID'}
-          </span>
-        </td>
-        <td class="text-center">
-          <a href="hasil.html?stok=${tc.stok}&penjualan=${tc.penjualan}" class="px-2.5 py-1 rounded-full border border-[#E8DCDA] hover:bg-[#F6EFF0] hover:text-[#C44D68] text-[10px] text-[#7A6F72] transition inline-block">
-            Lihat
-          </a>
-        </td>
-      `;
-      testBody.appendChild(tr);
-    });
-
-    window.addEventListener('DOMContentLoaded', () => {
-      createFuzzyChart('chartAturanStok', 'stok');
-      createFuzzyChart('chartAturanPenjualan', 'penjualan');
-    });
+    createFuzzyChart('chartAturanStok', 'stok');
+    createFuzzyChart('chartAturanPenjualan', 'penjualan');
   </script>
 </body>
 </html>
