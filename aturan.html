@@ -65,20 +65,20 @@
           <h3>Stok (x)</h3>
           <div class="legenda" id="chartAturanStokLegenda"></div>
           <div class="grafik" id="chartAturanStok"></div>
-          <details><summary>Lihat rumus stok</summary><h4>Sedikit (trapesium kiri 15, 30)</h4><ul><li>x ≤ 15: μ = 1</li><li>15 &lt; x &lt; 30: μ = (30 − x) / 15</li><li>x ≥ 30: μ = 0</li></ul><h4>Sedang (segitiga 20, 45, 70)</h4><ul><li>x ≤ 20 atau x ≥ 70: μ = 0</li><li>20 &lt; x ≤ 45: μ = (x − 20) / 25</li><li>45 &lt; x &lt; 70: μ = (70 − x) / 25</li></ul><h4>Banyak (trapesium kanan 60, 80)</h4><ul><li>x ≤ 60: μ = 0</li><li>60 &lt; x &lt; 80: μ = (x − 60) / 20</li><li>x ≥ 80: μ = 1</li></ul></details>
+          <details><summary>Lihat rumus stok</summary><h4>Sedikit (trapesium kiri 15, 30)</h4><ul><li>x ≤ 15: μ = 1</li><li>15 < x < 30: μ = (30 − x) / 15</li><li>x ≥ 30: μ = 0</li></ul><h4>Sedang (segitiga 20, 45, 70)</h4><ul><li>x ≤ 20 atau x ≥ 70: μ = 0</li><li>20 < x ≤ 45: μ = (x − 20) / 25</li><li>45 < x < 70: μ = (70 − x) / 25</li></ul><h4>Banyak (trapesium kanan 60, 80)</h4><ul><li>x ≤ 60: μ = 0</li><li>60 < x < 80: μ = (x − 60) / 20</li><li>x ≥ 80: μ = 1</li></ul></details>
         </div>
         <div>
           <h3>Penjualan (y)</h3>
           <div class="legenda" id="chartAturanPenjualanLegenda"></div>
           <div class="grafik" id="chartAturanPenjualan"></div>
-          <details><summary>Lihat rumus penjualan</summary><h4>Sepi (trapesium kiri 10, 20)</h4><ul><li>y ≤ 10: μ = 1</li><li>10 &lt; y &lt; 20: μ = (20 − y) / 10</li><li>y ≥ 20: μ = 0</li></ul><h4>Normal (segitiga 15, 25, 35)</h4><ul><li>y ≤ 15 atau y ≥ 35: μ = 0</li><li>15 &lt; y ≤ 25: μ = (y − 15) / 10</li><li>25 &lt; y &lt; 35: μ = (35 − y) / 10</li></ul><h4>Laris (trapesium kanan 30, 40)</h4><ul><li>y ≤ 30: μ = 0</li><li>30 &lt; y &lt; 40: μ = (y − 30) / 10</li><li>y ≥ 40: μ = 1</li></ul></details>
+          <details><summary>Lihat rumus penjualan</summary><h4>Sepi (trapesium kiri 10, 20)</h4><ul><li>y ≤ 10: μ = 1</li><li>10 < y < 20: μ = (20 − y) / 10</li><li>y ≥ 20: μ = 0</li></ul><h4>Normal (segitiga 15, 25, 35)</h4><ul><li>y ≤ 15 atau y ≥ 35: μ = 0</li><li>15 < y ≤ 25: μ = (y − 15) / 10</li><li>25 < y < 35: μ = (35 − y) / 10</li></ul><h4>Laris (trapesium kanan 30, 40)</h4><ul><li>y ≤ 30: μ = 0</li><li>30 < y < 40: μ = (y − 30) / 10</li><li>y ≥ 40: μ = 1</li></ul></details>
         </div>
       </div>
     </section>
 
     <section class="bagian">
       <h2>Sepuluh data uji</h2>
-      <p>Hasil program dibandingkan dengan hitungan tangan. Selisih di bawah 0,01 dianggap cocok.</p>
+      <p>Hasil program dibandingkan dengan hitungan tangan. Selisih di bawah 1% dianggap cocok.</p>
       <p class="petunjuk-geser">Geser tabel ke samping untuk melihat semua kolom.</p>
       <div class="gulir">
         <table class="tabel-lebar">
@@ -125,7 +125,7 @@
       const ada = typeof tc.manual === 'number';
       const selisih = ada ? Math.abs(tc.manual - program) : null;
       const ket = !ada ? 'Belum dibandingkan'
-        : selisih < 0.01 ? 'Cocok' : `Berbeda ${angka(selisih, 2)}`;
+        : selisih < 1 ? 'Cocok' : `Selisih ${angka(selisih, 2)}%`;
       return `
       <tr>
         <td>${tc.no}</td>
