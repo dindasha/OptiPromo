@@ -30,18 +30,18 @@ const OPTIPROMO_CONFIG = {
     { id: 8, stok: 'Banyak', penjualan: 'Normal', z: 25, labelZ: 'Sedang (25%)', strategi: 'Diskon bertingkat atau promo waktu terbatas' },
     { id: 9, stok: 'Banyak', penjualan: 'Laris', z: 10, labelZ: 'Kecil (10%)', strategi: 'Diskon untuk pembelian lebih dari satu' }
   ],
-  // manual: isi dengan hasil hitung tangan (contoh: manual: 12.50). Biarkan null jika belum dihitung.
+  // manual: hasil hitung tangan sesuai Tabel 4.5 pada laporan teknis
   testCases: [
-    { no: 1, nama: 'Contoh hitung tangan 1', stok: 65, penjualan: 18, desc: 'Stok mulai banyak, penjualan agak sepi', manual: null },
-    { no: 2, nama: 'Contoh hitung tangan 2', stok: 25, penjualan: 32, desc: 'Stok antara sedikit dan sedang, penjualan cukup laris', manual: null },
-    { no: 3, nama: 'Angka paling kecil', stok: 0, penjualan: 0, desc: 'Stok habis dan tidak ada penjualan', manual: null },
-    { no: 4, nama: 'Angka paling besar', stok: 100, penjualan: 50, desc: 'Stok penuh dan sangat laris', manual: null },
-    { no: 5, nama: 'Stok sedikit tetapi laris', stok: 10, penjualan: 45, desc: 'Banyak dicari, barang hampir habis', manual: null },
-    { no: 6, nama: 'Stok menumpuk', stok: 90, penjualan: 5, desc: 'Barang banyak, hampir tidak laku', manual: null },
-    { no: 7, nama: 'Batas stok 20', stok: 20, penjualan: 25, desc: 'Peralihan sedikit ke sedang', manual: null },
-    { no: 8, nama: 'Batas stok 70', stok: 70, penjualan: 25, desc: 'Peralihan sedang ke banyak', manual: null },
-    { no: 9, nama: 'Batas penjualan 15', stok: 45, penjualan: 15, desc: 'Peralihan sepi ke normal, stok sedang', manual: null },
-    { no: 10, nama: 'Batas penjualan 35', stok: 45, penjualan: 35, desc: 'Peralihan normal ke laris, stok sedang', manual: null }
+    { no: 1, nama: 'Contoh hitung tangan 1', stok: 65, penjualan: 18, desc: 'Stok mulai banyak, penjualan agak sepi', manual: 27.35 },
+    { no: 2, nama: 'Contoh hitung tangan 2', stok: 25, penjualan: 32, desc: 'Stok antara sedikit dan sedang, penjualan cukup laris', manual: 2.22 },
+    { no: 3, nama: 'Angka paling kecil', stok: 0, penjualan: 0, desc: 'Stok habis dan tidak ada penjualan', manual: 10.00 },
+    { no: 4, nama: 'Angka paling besar', stok: 100, penjualan: 50, desc: 'Stok penuh dan sangat laris', manual: 10.00 },
+    { no: 5, nama: 'Stok sedikit tetapi laris', stok: 10, penjualan: 45, desc: 'Banyak dicari, barang hampir habis', manual: 0.00 },
+    { no: 6, nama: 'Stok menumpuk', stok: 90, penjualan: 5, desc: 'Barang banyak, hampir tidak laku', manual: 50.00 },
+    { no: 7, nama: 'Batas stok 20', stok: 20, penjualan: 25, desc: 'Peralihan sedikit ke sedang', manual: 0.00 },
+    { no: 8, nama: 'Batas stok 70', stok: 70, penjualan: 25, desc: 'Peralihan sedang ke banyak', manual: 25.00 },
+    { no: 9, nama: 'Batas penjualan 15', stok: 45, penjualan: 15, desc: 'Peralihan sepi ke normal, stok sedang', manual: 25.00 },
+    { no: 10, nama: 'Batas penjualan 35', stok: 45, penjualan: 35, desc: 'Peralihan normal ke laris, stok sedang', manual: 0.00 }
   ]
 };
 
